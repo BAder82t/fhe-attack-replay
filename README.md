@@ -344,5 +344,6 @@ python -m twine check dist/*
 
 - [FHE Oracle](https://github.com/BAder82t/fhe-oracle-oss): searches for inputs where an encrypted program diverges from its plaintext reference.
 - [kem-cct-matrix](https://github.com/BAder82t/kem-cct-matrix): how clang's x86 cmov-converter turns constant-time HQC-128 code into secret-dependent branches.
+- [VaultBytes Verify](https://github.com/BAder82t/verify-action): checks that an FHE library computes the right answer, on every push (private pilot).
 
 All projects are listed in the [VaultBytes open-source index](https://github.com/BAder82t/vaultbytes-oss).
