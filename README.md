@@ -82,11 +82,14 @@ fhe-replay run --lib openfhe --params examples/bfv-128.json --attacks all \
     --output-json report.json --badge badge.svg
 ```
 
-For a dependency-free first run, use the in-tree toy LWE adapter:
+For a dependency-free first run, use the in-tree toy LWE adapter. The params files live in this
+repository's `examples/` folder and are not installed by `pip`, so fetch the two toy ones first:
 
 ```bash
-fhe-replay run --lib toy-lwe --params examples/toy-lwe-vulnerable.json \
-    --attacks cheon-2024-127
+U=https://raw.githubusercontent.com/BAder82t/fhe-attack-replay/main/examples
+curl -sO $U/toy-lwe-vulnerable.json -sO $U/toy-lwe-mitigated.json
+fhe-replay run --lib toy-lwe --params toy-lwe-vulnerable.json --attacks cheon-2024-127   # VULNERABLE, exit 2
+fhe-replay run --lib toy-lwe --params toy-lwe-mitigated.json --attacks cheon-2024-127    # SAFE, exit 0
 ```
 
 `fhe-replay doctor` reports which native adapters are available on the
@@ -336,3 +339,10 @@ python -m twine check dist/*
 - [docs/status-semantics.md](docs/status-semantics.md) — per-attack status, intent levels, exit codes
 - [docs/pr-gates.md](docs/pr-gates.md) — using replay reports as PR gates
 - [CHANGELOG.md](CHANGELOG.md)
+
+## Related VaultBytes projects
+
+- [FHE Oracle](https://github.com/BAder82t/fhe-oracle-oss): searches for inputs where an encrypted program diverges from its plaintext reference.
+- [kem-cct-matrix](https://github.com/BAder82t/kem-cct-matrix): how clang's x86 cmov-converter turns constant-time HQC-128 code into secret-dependent branches.
+
+All projects are listed in the [VaultBytes open-source index](https://github.com/BAder82t/vaultbytes-oss).
